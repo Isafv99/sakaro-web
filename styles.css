@@ -1956,31 +1956,24 @@ a.product-card__bubble { color: #fff; text-decoration: none; }
   gap: 12px;
 }
 .cfg__combo-card {
-  display: flex;
-  align-items: center;
-  gap: 16px;
   border: 2px solid var(--color-border);
   border-radius: 12px;
-  padding: 16px 20px;
+  padding: 18px 24px;
   cursor: pointer;
-  transition: border-color 0.25s, box-shadow 0.25s;
+  text-align: center;
+  transition: border-color 0.25s, background 0.25s, color 0.25s;
 }
 .cfg__combo-card:hover {
   border-color: var(--color-navy);
 }
 .cfg__combo-card.is-selected {
-  border-color: #1a3a2a;
-  background: #1a3a2a;
+  border-color: var(--color-navy);
+  background: var(--color-navy);
   color: #fff;
 }
 .cfg__combo-card.is-selected .cfg__combo-desc {
   color: rgba(255,255,255,0.7);
 }
-.cfg__combo-icon {
-  font-size: 28px;
-  flex-shrink: 0;
-}
-.cfg__combo-info { flex: 1; }
 .cfg__combo-name {
   font-weight: 600;
   font-size: 15px;
