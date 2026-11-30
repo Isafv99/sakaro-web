@@ -1929,8 +1929,8 @@ a.product-card__bubble { color: #fff; text-decoration: none; }
   transform: translateY(-2px);
 }
 .cfg__design-card.is-selected {
-  border-color: var(--color-pink);
-  box-shadow: 0 0 0 3px rgba(244, 114, 182, 0.2);
+  border-color: #1a3a2a;
+  box-shadow: 0 0 0 3px rgba(26, 58, 42, 0.15);
 }
 .cfg__design-img {
   width: 100%;
@@ -1969,8 +1969,8 @@ a.product-card__bubble { color: #fff; text-decoration: none; }
   border-color: var(--color-navy);
 }
 .cfg__combo-card.is-selected {
-  border-color: var(--color-navy);
-  background: var(--color-navy);
+  border-color: #1a3a2a;
+  background: #1a3a2a;
   color: #fff;
 }
 .cfg__combo-card.is-selected .cfg__combo-desc {
@@ -2029,9 +2029,9 @@ a.product-card__bubble { color: #fff; text-decoration: none; }
   border-color: var(--color-text-muted);
 }
 .cfg__flavor-btn.is-selected {
-  background: var(--color-navy);
+  background: #1a3a2a;
   color: #fff;
-  border-color: var(--color-navy);
+  border-color: #1a3a2a;
 }
 
 /* Step 4 — Summary */
@@ -2077,12 +2077,12 @@ a.product-card__bubble { color: #fff; text-decoration: none; }
   border-color: var(--color-text);
 }
 .cfg__btn--next {
-  background: var(--color-navy);
+  background: #1a3a2a;
   color: #fff;
   margin-left: auto;
 }
 .cfg__btn--next:hover {
-  background: #2a4a9a;
+  background: #2a5a3a;
 }
 .cfg__btn--next:disabled {
   background: var(--color-border);
@@ -2090,14 +2090,14 @@ a.product-card__bubble { color: #fff; text-decoration: none; }
   cursor: not-allowed;
 }
 .cfg__btn--cart {
-  background: #e579b4;
+  background: #c0392b;
   color: #fff;
   margin-left: auto;
   font-size: 16px;
   padding: 16px 48px;
 }
 .cfg__btn--cart:hover {
-  background: #ce6da2;
+  background: #a93226;
 }
 .cfg__btn--cart:disabled {
   background: var(--color-border);
