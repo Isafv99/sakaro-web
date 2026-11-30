@@ -1,3 +1,5 @@
+const NAVIDAD_ACTIVA = true;
+
 (() => {
   const navbar = document.getElementById('navbar');
   const hamburger = document.getElementById('hamburger');
@@ -53,3 +55,57 @@ window._sakaroSetupCart = function(ui) {
   setInterval(updateBadge, 800);
 };
 
+// Snowfall — controlled by NAVIDAD_ACTIVA
+(() => {
+  if (!NAVIDAD_ACTIVA) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const canvas = document.createElement('canvas');
+  Object.assign(canvas.style, {
+    position: 'fixed', top: '0', left: '0', width: '100%', height: '100%',
+    pointerEvents: 'none', zIndex: '9999'
+  });
+  document.body.appendChild(canvas);
+  const ctx = canvas.getContext('2d');
+
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const count = window.innerWidth < 768 ? 10 : 25;
+  const flakes = Array.from({ length: count }, () => makeFlake(true));
+
+  function makeFlake(randomY) {
+    return {
+      x: Math.random() * canvas.width,
+      y: randomY ? Math.random() * canvas.height : -10,
+      r: 2 + Math.random() * 3,
+      speed: 0.3 + Math.random() * 0.5,
+      opacity: 0.3 + Math.random() * 0.4,
+      sway: 20 + Math.random() * 20,
+      phase: Math.random() * Math.PI * 2,
+      freq: 0.003 + Math.random() * 0.004
+    };
+  }
+
+  let t = 0;
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    t++;
+    for (const f of flakes) {
+      f.y += f.speed;
+      const dx = Math.sin(t * f.freq + f.phase) * f.sway;
+      if (f.y > canvas.height + 10) Object.assign(f, makeFlake(false));
+      ctx.globalAlpha = f.opacity;
+      ctx.fillStyle = f.opacity > 0.5 ? '#fff' : '#FDFAF6';
+      ctx.beginPath();
+      ctx.arc(f.x + dx, f.y, f.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();

@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Caja Navide&ntilde;a &mdash; SAKARO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav class="navbar is-scrolled" id="navbar">
+    <div class="navbar__inner">
+      <div class="navbar__brand">
+        <a href="index.html" class="navbar__logo">SAKARO</a>
+        <span class="navbar__tagline">feel good, snack better.</span>
+      </div>
+      <ul class="navbar__links" id="navLinks">
+        <li><a href="index.html#inicio">Inicio</a></li>
+        <li><a href="index.html#productos">D&aacute;tiles</a></li>
+        <li><a href="index.html#spreads">Spreads</a></li>
+        <li><a href="recetas.html">Recetas</a></li>
+        <li><a href="index.html#nosotros">Nosotros</a></li>
+      </ul>
+      <a href="index.html#productos" class="navbar__cta">Comprar</a>
+      <button class="navbar__hamburger" id="hamburger" aria-label="Men&uacute;">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="cfg">
+    <a href="index.html" class="cfg__back">&larr; Regresar</a>
+    <h1 class="cfg__heading">Caja Navide&ntilde;a</h1>
+    <p class="cfg__price-line">$920 <small>MXN</small></p>
+
+    <div class="cfg__steps">
+      <div class="cfg__step-dot is-active" data-step="1">1</div>
+      <div class="cfg__step-dot" data-step="2">2</div>
+      <div class="cfg__step-dot" data-step="3">3</div>
+      <div class="cfg__step-dot" data-step="4">4</div>
+    </div>
+
+    <!-- Step 1: Design -->
+    <div class="cfg__panel is-active" id="panelDesign">
+      <h2 class="cfg__panel-title">Elige el dise&ntilde;o de tu caja</h2>
+      <div class="cfg__designs">
+        <div class="cfg__design-card" data-design="Ciudad">
+          <img src="images/caja-navidena-ciudad.webp" alt="Caja Ciudad" class="cfg__design-img"
+               onerror="this.style.background='linear-gradient(135deg,#1a5c3a,#2d8a56)';this.alt='Ciudad';">
+          <div class="cfg__design-name">Ciudad</div>
+          <div class="cfg__design-desc">Caja verde con la ciudad y Santa</div>
+        </div>
+        <div class="cfg__design-card" data-design="&Aacute;rbol">
+          <img src="images/caja-navidena-arbol.webp" alt="Caja &Aacute;rbol" class="cfg__design-img"
+               onerror="this.style.background='linear-gradient(135deg,#8b1a1a,#c0392b)';this.alt='&Aacute;rbol';">
+          <div class="cfg__design-name">&Aacute;rbol</div>
+          <div class="cfg__design-desc">Caja roja con el &aacute;rbol de Navidad</div>
+        </div>
+      </div>
+      <div class="cfg__nav">
+        <button class="cfg__btn cfg__btn--next" id="btnNext1" disabled>Siguiente</button>
+      </div>
+    </div>
+
+    <!-- Step 2: Combination -->
+    <div class="cfg__panel" id="panelCombo">
+      <h2 class="cfg__panel-title">Elige tu combinaci&oacute;n</h2>
+      <div class="cfg__combos">
+        <div class="cfg__combo-card" data-combo="4d">
+          <span class="cfg__combo-icon">&#127852;&#127852;&#127852;&#127852;</span>
+          <div class="cfg__combo-info">
+            <div class="cfg__combo-name">4 D&aacute;tiles</div>
+            <div class="cfg__combo-desc">Cuatro bolsitas de d&aacute;tiles</div>
+          </div>
+        </div>
+        <div class="cfg__combo-card" data-combo="3d1s">
+          <span class="cfg__combo-icon">&#127852;&#127852;&#127852;&#129371;</span>
+          <div class="cfg__combo-info">
+            <div class="cfg__combo-name">3 D&aacute;tiles + 1 Spread</div>
+            <div class="cfg__combo-desc">Tres bolsitas de d&aacute;tiles y un spread</div>
+          </div>
+        </div>
+        <div class="cfg__combo-card" data-combo="2d2s">
+          <span class="cfg__combo-icon">&#127852;&#127852;&#129371;&#129371;</span>
+          <div class="cfg__combo-info">
+            <div class="cfg__combo-name">2 D&aacute;tiles + 2 Spreads</div>
+            <div class="cfg__combo-desc">Dos bolsitas de d&aacute;tiles y dos spreads</div>
+          </div>
+        </div>
+        <div class="cfg__combo-card" data-combo="4s">
+          <span class="cfg__combo-icon">&#129371;&#129371;&#129371;&#129371;</span>
+          <div class="cfg__combo-info">
+            <div class="cfg__combo-name">4 Spreads</div>
+            <div class="cfg__combo-desc">Cuatro frascos de spreads</div>
+          </div>
+        </div>
+      </div>
+      <div class="cfg__nav">
+        <button class="cfg__btn cfg__btn--back" id="btnBack2">Atr&aacute;s</button>
+        <button class="cfg__btn cfg__btn--next" id="btnNext2" disabled>Siguiente</button>
+      </div>
+    </div>
+
+    <!-- Step 3: Flavors -->
+    <div class="cfg__panel" id="panelFlavors">
+      <h2 class="cfg__panel-title">Elige tus sabores</h2>
+      <div class="cfg__slots" id="flavorSlots"></div>
+      <div class="cfg__nav">
+        <button class="cfg__btn cfg__btn--back" id="btnBack3">Atr&aacute;s</button>
+        <button class="cfg__btn cfg__btn--next" id="btnNext3" disabled>Ver resumen</button>
+      </div>
+    </div>
+
+    <!-- Step 4: Summary -->
+    <div class="cfg__panel" id="panelSummary">
+      <h2 class="cfg__panel-title">Tu Caja Navide&ntilde;a</h2>
+      <div class="cfg__summary" id="summaryContent"></div>
+      <div class="cfg__error" id="cartError">Hubo un error. Int&eacute;ntalo de nuevo.</div>
+      <div class="cfg__nav">
+        <button class="cfg__btn cfg__btn--back" id="btnBack4">Atr&aacute;s</button>
+        <button class="cfg__btn cfg__btn--cart" id="btnAddCart">Agregar al carrito</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <span class="footer__logo-text">SAKARO</span>
+        <p class="footer__tagline">feel good, snack better.</p>
+      </div>
+      <div class="footer__links">
+        <h4>Productos</h4>
+        <a href="index.html#productos">D&aacute;tiles</a>
+        <a href="datil-caja-4-sabores.html">Caja 4 Sabores</a>
+        <a href="caja-navidena.html">Caja Navide&ntilde;a</a>
+        <a href="index.html#spreads">Spreads</a>
+      </div>
+      <div class="footer__links">
+        <h4>SAKARO</h4>
+        <a href="index.html#nosotros">Qui&eacute;nes somos</a>
+        <a href="index.html#contacto">Contacto</a>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>&copy; 2024 SAKARO. Hecho en M&eacute;xico con mucho amor.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+  (function(){
+    var scriptURL='https://sdks.shopifycdn.com/buy-button/latest/buy-button-storefront.min.js';
+    function init(){
+      var client=ShopifyBuy.buildClient({domain:'s1j1y0-jj.myshopify.com',storefrontAccessToken:'5222d757653f774e0b82100dcf76ac93'});
+      ShopifyBuy.UI.onReady(client).then(function(ui){
+        ui.createComponent('cart',{options:{"cart":{"styles":{"button":{"background-color":"#e579b4",":hover":{"background-color":"#ce6da2"},":focus":{"background-color":"#ce6da2"},"border-radius":"29px"}},"text":{"total":"Subtotal","button":"Pagar"}},"toggle":{"styles":{"toggle":{"background-color":"#e579b4",":hover":{"background-color":"#ce6da2"},":focus":{"background-color":"#ce6da2"}},"count":{"font-size":"16px"}}}}}).then(function(){
+          if(window._sakaroSetupCart) window._sakaroSetupCart(ui);
+        });
+      });
+    }
+    if(window.ShopifyBuy&&window.ShopifyBuy.UI){init();}
+    else{var s=document.createElement('script');s.async=true;s.src=scriptURL;s.onload=init;(document.getElementsByTagName('head')[0]||document.getElementsByTagName('body')[0]).appendChild(s);}
+  })();
+  </script>
+  <script>
+  (function(){
+    var DATIL_OPTIONS = [
+      'AB Stuffed Dates',
+      'PB Stuffed Dates',
+      'AB Date Barks',
+      'PB Date Barks'
+    ];
+    var SPREAD_OPTIONS = [
+      'Almendra',
+      'Almendra & Canela',
+      'Almendra & Café',
+      'Cacahuate',
+      'Nuez de la India',
+      'Nuez de la India & Matcha',
+      'Avellana & Cocoa'
+    ];
+    var COMBOS = {
+      '4d':   { datiles: 4, spreads: 0 },
+      '3d1s': { datiles: 3, spreads: 1 },
+      '2d2s': { datiles: 2, spreads: 2 },
+      '4s':   { datiles: 0, spreads: 4 }
+    };
+    var SHOPIFY_PRODUCT_ID = 'gid://shopify/Product/15500517507323';
+
+    var state = { step: 1, design: null, combo: null, flavors: [] };
+    var shopifyClient = null;
+
+    var panels = [
+      document.getElementById('panelDesign'),
+      document.getElementById('panelCombo'),
+      document.getElementById('panelFlavors'),
+      document.getElementById('panelSummary')
+    ];
+    var dots = document.querySelectorAll('.cfg__step-dot');
+
+    function goToStep(n) {
+      state.step = n;
+      panels.forEach(function(p, i) {
+        p.classList.toggle('is-active', i === n - 1);
+      });
+      dots.forEach(function(d, i) {
+        d.classList.remove('is-active', 'is-done');
+        if (i < n - 1) d.classList.add('is-done');
+        else if (i === n - 1) d.classList.add('is-active');
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Step 1
+    var designCards = document.querySelectorAll('.cfg__design-card');
+    var btnNext1 = document.getElementById('btnNext1');
+    designCards.forEach(function(card) {
+      card.addEventListener('click', function() {
+        designCards.forEach(function(c) { c.classList.remove('is-selected'); });
+        card.classList.add('is-selected');
+        state.design = card.getAttribute('data-design');
+        btnNext1.disabled = false;
+      });
+    });
+    btnNext1.addEventListener('click', function() { if (state.design) goToStep(2); });
+
+    // Step 2
+    var comboCards = document.querySelectorAll('.cfg__combo-card');
+    var btnNext2 = document.getElementById('btnNext2');
+    comboCards.forEach(function(card) {
+      card.addEventListener('click', function() {
+        comboCards.forEach(function(c) { c.classList.remove('is-selected'); });
+        card.classList.add('is-selected');
+        state.combo = card.getAttribute('data-combo');
+        btnNext2.disabled = false;
+      });
+    });
+    btnNext2.addEventListener('click', function() { if (state.combo) { buildFlavorSlots(); goToStep(3); } });
+    document.getElementById('btnBack2').addEventListener('click', function() { goToStep(1); });
+
+    // Step 3
+    var slotsContainer = document.getElementById('flavorSlots');
+    var btnNext3 = document.getElementById('btnNext3');
+
+    function buildFlavorSlots() {
+      slotsContainer.innerHTML = '';
+      state.flavors = [];
+      var c = COMBOS[state.combo];
+      for (var i = 0; i < c.datiles; i++) {
+        state.flavors.push({ type: 'datil', value: null });
+        addSlotUI('Dátil ' + (i + 1), DATIL_OPTIONS, state.flavors.length - 1);
+      }
+      for (var j = 0; j < c.spreads; j++) {
+        state.flavors.push({ type: 'spread', value: null });
+        addSlotUI('Spread ' + (j + 1), SPREAD_OPTIONS, state.flavors.length - 1);
+      }
+      btnNext3.disabled = true;
+    }
+
+    function addSlotUI(label, options, idx) {
+      var slot = document.createElement('div');
+      slot.className = 'cfg__slot';
+      var lbl = document.createElement('div');
+      lbl.className = 'cfg__slot-label';
+      lbl.textContent = label;
+      slot.appendChild(lbl);
+      var optionsDiv = document.createElement('div');
+      optionsDiv.className = 'cfg__flavor-options';
+      options.forEach(function(opt) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'cfg__flavor-btn';
+        btn.textContent = opt;
+        btn.addEventListener('click', function() {
+          optionsDiv.querySelectorAll('.cfg__flavor-btn').forEach(function(b) { b.classList.remove('is-selected'); });
+          btn.classList.add('is-selected');
+          state.flavors[idx].value = opt;
+          checkFlavorsComplete();
+        });
+        optionsDiv.appendChild(btn);
+      });
+      slot.appendChild(optionsDiv);
+      slotsContainer.appendChild(slot);
+    }
+
+    function checkFlavorsComplete() {
+      var allPicked = state.flavors.every(function(f) { return f.value !== null; });
+      btnNext3.disabled = !allPicked;
+    }
+
+    btnNext3.addEventListener('click', function() { buildSummary(); goToStep(4); });
+    document.getElementById('btnBack3').addEventListener('click', function() { goToStep(2); });
+
+    // Step 4
+    var summaryEl = document.getElementById('summaryContent');
+    function buildSummary() {
+      var rows = '';
+      rows += row('Diseño', state.design);
+      var comboLabels = { '4d': '4 Dátiles', '3d1s': '3 Dátiles + 1 Spread', '2d2s': '2 Dátiles + 2 Spreads', '4s': '4 Spreads' };
+      rows += row('Combinación', comboLabels[state.combo]);
+      var dCount = 0, sCount = 0;
+      state.flavors.forEach(function(f) {
+        if (f.type === 'datil') { dCount++; rows += row('Dátil ' + dCount, f.value); }
+        else { sCount++; rows += row('Spread ' + sCount, f.value); }
+      });
+      rows += row('Total', '$920 MXN');
+      summaryEl.innerHTML = rows;
+    }
+    function row(label, value) {
+      return '<div class="cfg__summary-row"><span class="cfg__summary-label">' + label + '</span><span class="cfg__summary-value">' + value + '</span></div>';
+    }
+
+    document.getElementById('btnBack4').addEventListener('click', function() { goToStep(3); });
+
+    // Add to cart
+    var btnAddCart = document.getElementById('btnAddCart');
+    var cartError = document.getElementById('cartError');
+
+    btnAddCart.addEventListener('click', function() {
+      cartError.classList.remove('is-visible');
+      btnAddCart.disabled = true;
+      btnAddCart.textContent = 'Agregando...';
+
+      function doAdd() {
+        if (!shopifyClient) {
+          shopifyClient = ShopifyBuy.buildClient({
+            domain: 's1j1y0-jj.myshopify.com',
+            storefrontAccessToken: '5222d757653f774e0b82100dcf76ac93'
+          });
+        }
+
+        shopifyClient.product.fetch(SHOPIFY_PRODUCT_ID).then(function(product) {
+          var variant = null;
+          product.variants.forEach(function(v) {
+            if (v.title === state.design) variant = v;
+          });
+          if (!variant) variant = product.variants[0];
+
+          var comboLabels = { '4d': '4 Datiles', '3d1s': '3 Datiles + 1 Spread', '2d2s': '2 Datiles + 2 Spreads', '4s': '4 Spreads' };
+          var dc = 0, sc = 0;
+          var flavorLines = state.flavors.map(function(f) {
+            if (f.type === 'datil') { dc++; return 'Datil ' + dc + ': ' + f.value; }
+            sc++; return 'Spread ' + sc + ': ' + f.value;
+          }).join(', ');
+
+          var customAttrs = [
+            { key: 'Diseño', value: state.design },
+            { key: 'Combinación', value: comboLabels[state.combo] },
+            { key: 'Sabores', value: flavorLines }
+          ];
+
+          var checkoutId = null;
+          if (window._sakaroCart && window._sakaroCart.model && window._sakaroCart.model.id) {
+            checkoutId = window._sakaroCart.model.id;
+          }
+
+          if (checkoutId) {
+            return shopifyClient.checkout.addLineItems(checkoutId, [{
+              variantId: variant.id,
+              quantity: 1,
+              customAttributes: customAttrs
+            }]).then(function() {
+              if (window._sakaroCart) window._sakaroCart.open();
+              btnAddCart.textContent = 'Agregado!';
+              setTimeout(function() {
+                btnAddCart.disabled = false;
+                btnAddCart.textContent = 'Agregar al carrito';
+              }, 2000);
+            });
+          } else {
+            return shopifyClient.checkout.create().then(function(checkout) {
+              return shopifyClient.checkout.addLineItems(checkout.id, [{
+                variantId: variant.id,
+                quantity: 1,
+                customAttributes: customAttrs
+              }]).then(function(updatedCheckout) {
+                window.location.href = updatedCheckout.webUrl;
+              });
+            });
+          }
+        }).catch(function(err) {
+          console.error('Shopify add error:', err);
+          cartError.classList.add('is-visible');
+          btnAddCart.disabled = false;
+          btnAddCart.textContent = 'Agregar al carrito';
+        });
+      }
+
+      if (window.ShopifyBuy) {
+        doAdd();
+      } else {
+        var s = document.createElement('script');
+        s.src = 'https://sdks.shopifycdn.com/buy-button/latest/buy-button-storefront.min.js';
+        s.onload = doAdd;
+        document.head.appendChild(s);
+      }
+    });
+  })();
+  </script>
+</body>
+</html>
