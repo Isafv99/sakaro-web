@@ -364,8 +364,17 @@
                 variantId: variant.id,
                 quantity: 1,
                 customAttributes: customAttrs
-              }]).then(function(updatedCheckout) {
-                window.location.href = updatedCheckout.webUrl;
+              }]).then(function() {
+                if (window._sakaroCart) {
+                  window._sakaroCart.open();
+                } else {
+                  alert('Producto agregado al carrito.');
+                }
+                btnAddCart.textContent = 'Agregado!';
+                setTimeout(function() {
+                  btnAddCart.disabled = false;
+                  btnAddCart.textContent = 'Agregar al carrito';
+                }, 2000);
               });
             });
           }
