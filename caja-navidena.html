@@ -312,14 +312,37 @@
       btnAddCart.disabled = true;
       btnAddCart.textContent = 'Agregando...';
 
-      function waitForCart(cb, tries) {
-        if (window._sakaroCart && window._sakaroCart.model && window._sakaroCart.model.id) {
-          cb(window._sakaroCart);
-        } else if (tries > 0) {
-          setTimeout(function() { waitForCart(cb, tries - 1); }, 300);
-        } else {
-          cb(null);
-        }
+      function buildLineItem(product) {
+        var variant = null;
+        product.variants.forEach(function(v) {
+          if (v.title === state.design) variant = v;
+        });
+        if (!variant) variant = product.variants[0];
+
+        var comboLabels = { '4d': '4 Datiles', '3d1s': '3 Datiles + 1 Spread', '2d2s': '2 Datiles + 2 Spreads', '4s': '4 Spreads' };
+        var dc = 0, sc = 0;
+        var flavorLines = state.flavors.map(function(f) {
+          if (f.type === 'datil') { dc++; return 'Datil ' + dc + ': ' + f.value; }
+          sc++; return 'Spread ' + sc + ': ' + f.value;
+        }).join(', ');
+
+        return {
+          variantId: variant.id,
+          quantity: 1,
+          customAttributes: [
+            { key: 'Diseño', value: state.design },
+            { key: 'Combinación', value: comboLabels[state.combo] },
+            { key: 'Sabores', value: flavorLines }
+          ]
+        };
+      }
+
+      function onAdded() {
+        btnAddCart.textContent = 'Agregado!';
+        setTimeout(function() {
+          btnAddCart.disabled = false;
+          btnAddCart.textContent = 'Agregar al carrito';
+        }, 2000);
       }
 
       function doAdd() {
@@ -330,53 +353,28 @@
           });
         }
 
-        waitForCart(function(cart) {
-          if (!cart) {
-            cartError.classList.add('is-visible');
-            btnAddCart.disabled = false;
-            btnAddCart.textContent = 'Agregar al carrito';
-            return;
-          }
+        shopifyClient.product.fetch(SHOPIFY_PRODUCT_ID).then(function(product) {
+          var item = buildLineItem(product);
+          var cart = window._sakaroCart;
 
-          shopifyClient.product.fetch(SHOPIFY_PRODUCT_ID).then(function(product) {
-            var variant = null;
-            product.variants.forEach(function(v) {
-              if (v.title === state.design) variant = v;
-            });
-            if (!variant) variant = product.variants[0];
-
-            var comboLabels = { '4d': '4 Datiles', '3d1s': '3 Datiles + 1 Spread', '2d2s': '2 Datiles + 2 Spreads', '4s': '4 Spreads' };
-            var dc = 0, sc = 0;
-            var flavorLines = state.flavors.map(function(f) {
-              if (f.type === 'datil') { dc++; return 'Datil ' + dc + ': ' + f.value; }
-              sc++; return 'Spread ' + sc + ': ' + f.value;
-            }).join(', ');
-
-            var customAttrs = [
-              { key: 'Diseño', value: state.design },
-              { key: 'Combinación', value: comboLabels[state.combo] },
-              { key: 'Sabores', value: flavorLines }
-            ];
-
-            return shopifyClient.checkout.addLineItems(cart.model.id, [{
-              variantId: variant.id,
-              quantity: 1,
-              customAttributes: customAttrs
-            }]).then(function() {
+          if (cart && cart.model && cart.model.id) {
+            return shopifyClient.checkout.addLineItems(cart.model.id, [item]).then(function() {
               cart.open();
-              btnAddCart.textContent = 'Agregado!';
-              setTimeout(function() {
-                btnAddCart.disabled = false;
-                btnAddCart.textContent = 'Agregar al carrito';
-              }, 2000);
+              onAdded();
             });
-          }).catch(function(err) {
-            console.error('Shopify add error:', err);
-            cartError.classList.add('is-visible');
-            btnAddCart.disabled = false;
-            btnAddCart.textContent = 'Agregar al carrito';
-          });
-        }, 20);
+          } else {
+            return shopifyClient.checkout.create().then(function(checkout) {
+              return shopifyClient.checkout.addLineItems(checkout.id, [item]).then(function(updated) {
+                window.location.href = updated.webUrl;
+              });
+            });
+          }
+        }).catch(function(err) {
+          console.error('Shopify add error:', err);
+          cartError.classList.add('is-visible');
+          btnAddCart.disabled = false;
+          btnAddCart.textContent = 'Agregar al carrito';
+        });
       }
 
       if (window.ShopifyBuy) {
