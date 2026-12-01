@@ -64,6 +64,8 @@ ul { list-style: none; }
 .btn--navy { background: var(--color-navy); color: #fff; }
 .btn--navy:hover { background: #152e6e; transform: translateY(-2px); box-shadow: 0 8px 25px rgba(27,58,138,0.4); }
 .btn--teal { background: var(--color-teal); color: #fff; }
+.btn--xmas { background: #2d6a4f; color: #fff; }
+.btn--xmas:hover { background: #1b4332; transform: translateY(-2px); box-shadow: 0 8px 25px rgba(45,106,79,0.4); }
 
 .chip { padding: 6px 16px; border-radius: 999px; font-size: 13px; font-weight: 600; color: #fff; display: inline-block; }
 .chip--teal { background: var(--color-teal); }
