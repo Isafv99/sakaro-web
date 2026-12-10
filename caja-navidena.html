@@ -345,6 +345,20 @@
         }, 2000);
       }
 
+      function waitForCart(cb, remaining) {
+        if (window._sakaroCart && window._sakaroCart.model && window._sakaroCart.model.id) {
+          cb();
+          return;
+        }
+        if (remaining <= 0) {
+          cartError.classList.add('is-visible');
+          btnAddCart.disabled = false;
+          btnAddCart.textContent = 'Agregar al carrito';
+          return;
+        }
+        setTimeout(function() { waitForCart(cb, remaining - 1); }, 500);
+      }
+
       function doAdd() {
         if (!shopifyClient) {
           shopifyClient = ShopifyBuy.buildClient({
@@ -353,28 +367,27 @@
           });
         }
 
-        shopifyClient.product.fetch(SHOPIFY_PRODUCT_ID).then(function(product) {
-          var item = buildLineItem(product);
+        waitForCart(function() {
           var cart = window._sakaroCart;
-
-          if (cart && cart.model && cart.model.id) {
+          shopifyClient.product.fetch(SHOPIFY_PRODUCT_ID).then(function(product) {
+            var item = buildLineItem(product);
             return shopifyClient.checkout.addLineItems(cart.model.id, [item]).then(function() {
               cart.open();
               onAdded();
+              state.design = null;
+              state.combo = null;
+              state.flavors = [];
+              document.querySelectorAll('.cfg__design-card').forEach(function(c) { c.classList.remove('is-selected'); });
+              document.getElementById('btnNext1').disabled = true;
+              goToStep(1);
             });
-          } else {
-            return shopifyClient.checkout.create().then(function(checkout) {
-              return shopifyClient.checkout.addLineItems(checkout.id, [item]).then(function(updated) {
-                window.location.href = updated.webUrl;
-              });
-            });
-          }
-        }).catch(function(err) {
-          console.error('Shopify add error:', err);
-          cartError.classList.add('is-visible');
-          btnAddCart.disabled = false;
-          btnAddCart.textContent = 'Agregar al carrito';
-        });
+          }).catch(function(err) {
+            console.error('Shopify add error:', err);
+            cartError.classList.add('is-visible');
+            btnAddCart.disabled = false;
+            btnAddCart.textContent = 'Agregar al carrito';
+          });
+        }, 30);
       }
 
       if (window.ShopifyBuy) {
